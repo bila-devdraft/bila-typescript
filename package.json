@@ -1,6 +1,6 @@
 {
   "name": "@usebila/sdk",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Take mobile money payments in Zambia with MTN, Airtel and Zamtel, and send payouts. The official Bila SDK for TypeScript and JavaScript.",
   "keywords": [
     "bila",

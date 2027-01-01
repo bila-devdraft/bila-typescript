@@ -15,8 +15,8 @@ const client = new Bila({
 const TRANSFER_ID = '68f11209-451f-4a15-bfcd-d916eb8b09f4';
 const ACCOUNT_ID = '68f11209-451f-4a15-bfcd-d916eb8b09f4';
 const TRANSFER_RECIPIENT_ID = '68f11209-451f-4a15-bfcd-d916eb8b09f4';
-const WALLET_ID = '68f11209-451f-4a15-bfcd-d916eb8b09f4';
 const BANK_REFERENCE = 'transfer-001';
+const SAVED_BANK_REFERENCE = 'transfer-002';
 const MOBILE_REFERENCE = 'mobile-transfer-001';
 
 async function main() {
@@ -53,16 +53,14 @@ async function main() {
    * Initiate bank transfer
    *********************************************/
   const bankParams: Bila.TransferInitiateBankTransferParams = {
-    accountId: ACCOUNT_ID,
     amount: 1000,
     reference: BANK_REFERENCE,
     accountNumber: '1234567890',
-    bankId: 'bank-001',
+    bankId: 'zanaco', // from client.banks.list()
+    swiftCode: 'ZNCOZMLU', // ask the recipient for theirs
     country: 'zm',
     narration: 'Payment for services',
     recipientName: 'Jane Doe',
-    transferRecipientId: TRANSFER_RECIPIENT_ID,
-    walletId: WALLET_ID,
   };
 
   const bankTransfer: Bila.TransferInitiateBankTransferResponse =
@@ -70,17 +68,29 @@ async function main() {
   console.log('initiateBankTransfer:', bankTransfer);
 
   /********************************************
+   * Initiate bank transfer to a saved recipient
+   *********************************************/
+  const savedBankParams: Bila.TransferInitiateBankTransferParams = {
+    amount: 1000,
+    reference: SAVED_BANK_REFERENCE,
+    transferRecipientId: TRANSFER_RECIPIENT_ID,
+  };
+
+  const savedBankTransfer: Bila.TransferInitiateBankTransferResponse =
+    await client.transfers.initiateBankTransfer(savedBankParams);
+  console.log('initiateBankTransfer, saved recipient:', savedBankTransfer);
+
+  /********************************************
    * Initiate mobile money transfer
    *********************************************/
   const mobileParams: Bila.TransferInitiateMobileMoneyTransferParams = {
     amount: 250,
     country: 'zm',
-    operator: 'airtel',
-    phone: '0977433571',
+    operator: 'mtn',
+    phone: '0960000000',
     reference: MOBILE_REFERENCE,
     narration: 'Mobile money payout',
     recipientName: 'Jane Doe',
-    walletId: WALLET_ID,
   };
 
   const mobileTransfer: Bila.TransferInitiateMobileMoneyTransferResponse =

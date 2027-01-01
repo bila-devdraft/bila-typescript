@@ -54,6 +54,8 @@ export {
 } from './transfers';
 export {
   Webhooks,
+  type WebhookEvent,
+  type WebhookHeaders,
   type WebhookCreateResponse,
   type WebhookUpdateResponse,
   type WebhookListResponse,

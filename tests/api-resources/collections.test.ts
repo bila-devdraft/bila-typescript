@@ -67,10 +67,9 @@ describe('resource collections', () => {
     const responsePromise = client.collections.initiateMobileMoneyCollection({
       amount: 100.5,
       country: 'zm',
-      operator: 'airtel',
-      phone: '0977433571',
+      operator: 'mtn',
+      phone: '0960000000',
       reference: 'collection-001',
-      walletId: '68f11209-451f-4a15-bfcd-d916eb8b09f4',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -86,13 +85,13 @@ describe('resource collections', () => {
     const response = await client.collections.initiateMobileMoneyCollection({
       amount: 100.5,
       country: 'zm',
-      operator: 'airtel',
-      phone: '0977433571',
+      operator: 'mtn',
+      phone: '0960000000',
       reference: 'collection-001',
-      walletId: '68f11209-451f-4a15-bfcd-d916eb8b09f4',
       bearer: 'customer',
       customerName: 'John Doe',
       narration: 'Payment for subscription',
+      walletId: 'cmrurfctf0002qci31ixsb3xg',
     });
   });
 });

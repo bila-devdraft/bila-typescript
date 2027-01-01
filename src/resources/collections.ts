@@ -67,10 +67,9 @@ export class Collections extends APIResource {
    *   await client.collections.initiateMobileMoneyCollection({
    *     amount: 100.5,
    *     country: 'zm',
-   *     operator: 'airtel',
-   *     phone: '0977433571',
+   *     operator: 'mtn',
+   *     phone: '0960000000',
    *     reference: 'collection-001',
-   *     walletId: '68f11209-451f-4a15-bfcd-d916eb8b09f4',
    *   });
    * ```
    */
@@ -495,14 +494,11 @@ export interface CollectionInitiateMobileMoneyCollectionParams {
   phone: string;
 
   /**
-   * Unique client reference
+   * Your unique reference for this collection. If you get no answer, send the same
+   * request with the same reference again: within 24 hours you get the first
+   * collection back, not a second one.
    */
   reference: string;
-
-  /**
-   * Target wallet ID to credit
-   */
-  walletId: string;
 
   /**
    * Who bears the transaction fee
@@ -518,6 +514,11 @@ export interface CollectionInitiateMobileMoneyCollectionParams {
    * Collection narration
    */
   narration?: string;
+
+  /**
+   * Wallet to credit. If you leave it out, the money goes to your main wallet.
+   */
+  walletId?: string;
 }
 
 export declare namespace Collections {

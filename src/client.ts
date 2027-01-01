@@ -72,8 +72,10 @@ import {
 import {
   WebhookCreateParams,
   WebhookCreateResponse,
+  WebhookEvent,
   WebhookGetDeliveriesParams,
   WebhookGetDeliveriesResponse,
+  WebhookHeaders,
   WebhookListEventsResponse,
   WebhookListResponse,
   WebhookRotateSecretResponse,
@@ -814,6 +816,7 @@ export class Bila {
   static InternalServerError = Errors.InternalServerError;
   static PermissionDeniedError = Errors.PermissionDeniedError;
   static UnprocessableEntityError = Errors.UnprocessableEntityError;
+  static WebhookVerificationError = Errors.WebhookVerificationError;
 
   static toFile = Uploads.toFile;
 
@@ -914,6 +917,8 @@ export declare namespace Bila {
 
   export {
     Webhooks as Webhooks,
+    type WebhookEvent as WebhookEvent,
+    type WebhookHeaders as WebhookHeaders,
     type WebhookCreateResponse as WebhookCreateResponse,
     type WebhookUpdateResponse as WebhookUpdateResponse,
     type WebhookListResponse as WebhookListResponse,

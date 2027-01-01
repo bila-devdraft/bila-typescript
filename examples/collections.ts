@@ -13,7 +13,7 @@ const client = new Bila({
 });
 
 const COLLECTION_ID = '68f11209-451f-4a15-bfcd-d916eb8b09f4';
-const WALLET_ID = '68f11209-451f-4a15-bfcd-d916eb8b09f4';
+const ACCOUNT_ID = '68f11209-451f-4a15-bfcd-d916eb8b09f4';
 const REFERENCE = 'collection-001';
 
 async function main() {
@@ -27,7 +27,7 @@ async function main() {
    * List collections
    *********************************************/
   const listParams: Bila.CollectionListParams = {
-    accountId: WALLET_ID,
+    accountId: ACCOUNT_ID,
     startDate: '2024-01-01T00:00:00Z',
     endDate: '2024-12-31T23:59:59Z',
     page: 1,
@@ -51,10 +51,9 @@ async function main() {
   const initiateParams: Bila.CollectionInitiateMobileMoneyCollectionParams = {
     amount: 100.5,
     country: 'zm',
-    operator: 'airtel',
-    phone: '0977433571',
+    operator: 'mtn',
+    phone: '0960000000',
     reference: REFERENCE,
-    walletId: WALLET_ID,
     bearer: 'customer',
     customerName: 'John Doe',
     narration: 'Payment for subscription',
