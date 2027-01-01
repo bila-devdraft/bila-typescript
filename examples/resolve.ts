@@ -30,8 +30,8 @@ async function main() {
    *********************************************/
   const resolveMobileParams: Bila.ResolveMobileMoneyParams = {
     country: 'zm',
-    operator: 'airtel',
-    phone: '0977433571',
+    operator: 'mtn',
+    phone: '0960000000',
   };
 
   const mobileMoney: Bila.ResolveMobileMoneyResponse = await client.resolve.mobileMoney(resolveMobileParams);

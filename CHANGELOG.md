@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.0
+
+### Features
+
+- **Webhooks:** `client.webhooks.verify()` checks that a webhook came from Bila and reads it, in one call
+- **Collections:** `walletId` is optional. Without it, the money goes to your main wallet
+- **Transfer recipients:** saved bank accounts now show their `bankBranch`, `sortCode` and `swiftCode`
+
+### Bug Fixes
+
+- **Transfers:** `initiateBankTransfer()` takes the recipient's `swiftCode`, which Bila needs. It no longer asks for `accountId`, which Bila refuses
+- **Transfer recipients:** `createBankAccount()` takes `bankBranch`, `swiftCode` and `sortCode`. Bila needs the first two
+
+TypeScript now refuses these two calls without the new fields. Bila already did.
+
+### Documentation
+
+- A shorter page for npm and GitHub, and a new cover
+- Samples use `0960000000`, the number from our guides
+
 ## 1.0.1
 
 A new page for npm and GitHub, with samples for payments, errors, webhooks and payouts. The code is the same as in 1.0.0.

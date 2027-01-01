@@ -79,6 +79,8 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/webhooks.ts">WebhookEvent</a></code>
+- <code><a href="./src/resources/webhooks.ts">WebhookHeaders</a></code>
 - <code><a href="./src/resources/webhooks.ts">WebhookCreateResponse</a></code>
 - <code><a href="./src/resources/webhooks.ts">WebhookUpdateResponse</a></code>
 - <code><a href="./src/resources/webhooks.ts">WebhookListResponse</a></code>
@@ -95,6 +97,7 @@ Methods:
 - <code title="get /api/v1/bila/webhooks/{id}/deliveries">client.webhooks.<a href="./src/resources/webhooks.ts">getDeliveries</a>(id, { ...params }) -> WebhookGetDeliveriesResponse</code>
 - <code title="get /api/v1/bila/webhooks/events">client.webhooks.<a href="./src/resources/webhooks.ts">listEvents</a>() -> WebhookListEventsResponse</code>
 - <code title="post /api/v1/bila/webhooks/{id}/rotate-secret">client.webhooks.<a href="./src/resources/webhooks.ts">rotateSecret</a>(id) -> WebhookRotateSecretResponse</code>
+- <code>client.webhooks.<a href="./src/resources/webhooks.ts">verify</a>(body, headers, secret?) -> WebhookEvent</code>
 
 # [Banks](./src/resources/banks.ts)
 

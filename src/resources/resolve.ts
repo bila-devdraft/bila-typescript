@@ -34,8 +34,8 @@ export class Resolve extends APIResource {
    * ```ts
    * const response = await client.resolve.mobileMoney({
    *   country: 'zm',
-   *   operator: 'airtel',
-   *   phone: '0977433571',
+   *   operator: 'mtn',
+   *   phone: '0960000000',
    * });
    * ```
    */

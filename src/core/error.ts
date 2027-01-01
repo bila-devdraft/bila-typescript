@@ -128,3 +128,12 @@ export class UnprocessableEntityError extends APIError<422, Headers> {}
 export class RateLimitError extends APIError<429, Headers> {}
 
 export class InternalServerError extends APIError<number, Headers> {}
+
+/**
+ * A webhook that didn't come from Bila, or that is too old. Express, Koa, Fastify
+ * and Nest answer 400 by themselves when a route throws it.
+ */
+export class WebhookVerificationError extends BilaError {
+  readonly status = 400;
+  readonly statusCode = 400;
+}

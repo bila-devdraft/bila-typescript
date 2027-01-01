@@ -51,7 +51,9 @@ describe('resource transferRecipients', () => {
   test.skip('createBankAccount: only required params', async () => {
     const responsePromise = client.transferRecipients.createBankAccount({
       accountNumber: '1234567890',
-      bankId: 'bank-001',
+      bankBranch: 'Lusaka Main',
+      bankId: 'zanaco',
+      swiftCode: 'ZNCOZMLU',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -66,9 +68,12 @@ describe('resource transferRecipients', () => {
   test.skip('createBankAccount: required and optional params', async () => {
     const response = await client.transferRecipients.createBankAccount({
       accountNumber: '1234567890',
-      bankId: 'bank-001',
+      bankBranch: 'Lusaka Main',
+      bankId: 'zanaco',
+      swiftCode: 'ZNCOZMLU',
       accountName: 'John Doe',
       country: 'zm',
+      sortCode: '010101',
     });
   });
 
@@ -76,8 +81,8 @@ describe('resource transferRecipients', () => {
   test.skip('createMobileMoney: only required params', async () => {
     const responsePromise = client.transferRecipients.createMobileMoney({
       country: 'zm',
-      operator: 'airtel',
-      phone: '0977433571',
+      operator: 'mtn',
+      phone: '0960000000',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -92,8 +97,8 @@ describe('resource transferRecipients', () => {
   test.skip('createMobileMoney: required and optional params', async () => {
     const response = await client.transferRecipients.createMobileMoney({
       country: 'zm',
-      operator: 'airtel',
-      phone: '0977433571',
+      operator: 'mtn',
+      phone: '0960000000',
       accountName: 'John Doe',
     });
   });

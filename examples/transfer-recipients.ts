@@ -39,7 +39,9 @@ async function main() {
    *********************************************/
   const bankParams: Bila.TransferRecipientCreateBankAccountParams = {
     accountNumber: '1234567890',
-    bankId: 'bank-001',
+    bankId: 'zanaco', // from client.banks.list()
+    bankBranch: 'Lusaka Main',
+    swiftCode: 'ZNCOZMLU', // ask the recipient for theirs
     accountName: 'John Doe',
     country: 'zm',
   };
@@ -53,8 +55,8 @@ async function main() {
    *********************************************/
   const mobileParams: Bila.TransferRecipientCreateMobileMoneyParams = {
     country: 'zm',
-    operator: 'airtel',
-    phone: '0977433571',
+    operator: 'mtn',
+    phone: '0960000000',
     accountName: 'John Doe',
   };
 

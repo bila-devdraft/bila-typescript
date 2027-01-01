@@ -66,7 +66,6 @@ describe('resource transfers', () => {
   // Mock server tests are disabled
   test.skip('initiateBankTransfer: only required params', async () => {
     const responsePromise = client.transfers.initiateBankTransfer({
-      accountId: '68f11209-451f-4a15-bfcd-d916eb8b09f4',
       amount: 1000,
       reference: 'transfer-001',
     });
@@ -82,16 +81,16 @@ describe('resource transfers', () => {
   // Mock server tests are disabled
   test.skip('initiateBankTransfer: required and optional params', async () => {
     const response = await client.transfers.initiateBankTransfer({
-      accountId: '68f11209-451f-4a15-bfcd-d916eb8b09f4',
       amount: 1000,
       reference: 'transfer-001',
       accountNumber: '1234567890',
-      bankId: 'bank-001',
+      bankId: 'zanaco',
       country: 'zm',
       narration: 'Payment for services',
       recipientName: 'Jane Doe',
-      transferRecipientId: '68f11209-451f-4a15-bfcd-d916eb8b09f4',
-      walletId: '68f11209-451f-4a15-bfcd-d916eb8b09f4',
+      swiftCode: 'ZNCOZMLU',
+      transferRecipientId: 'cmrv3a1xk0007qci3w5n6b2yc',
+      walletId: 'cmrurfctf0002qci31ixsb3xg',
     });
   });
 
@@ -100,8 +99,8 @@ describe('resource transfers', () => {
     const responsePromise = client.transfers.initiateMobileMoneyTransfer({
       amount: 250,
       country: 'zm',
-      operator: 'airtel',
-      phone: '0977433571',
+      operator: 'mtn',
+      phone: '0960000000',
       reference: 'mobile-transfer-001',
     });
     const rawResponse = await responsePromise.asResponse();
@@ -118,8 +117,8 @@ describe('resource transfers', () => {
     const response = await client.transfers.initiateMobileMoneyTransfer({
       amount: 250,
       country: 'zm',
-      operator: 'airtel',
-      phone: '0977433571',
+      operator: 'mtn',
+      phone: '0960000000',
       reference: 'mobile-transfer-001',
       narration: 'Mobile money payout',
       recipientName: 'Jane Doe',

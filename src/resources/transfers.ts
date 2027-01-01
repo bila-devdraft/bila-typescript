@@ -65,9 +65,11 @@ export class Transfers extends APIResource {
    * ```ts
    * const response =
    *   await client.transfers.initiateBankTransfer({
-   *     accountId: '68f11209-451f-4a15-bfcd-d916eb8b09f4',
    *     amount: 1000,
    *     reference: 'transfer-001',
+   *     accountNumber: '1234567890',
+   *     bankId: 'zanaco',
+   *     swiftCode: 'ZNCOZMLU',
    *   });
    * ```
    */
@@ -88,8 +90,8 @@ export class Transfers extends APIResource {
    *   await client.transfers.initiateMobileMoneyTransfer({
    *     amount: 250,
    *     country: 'zm',
-   *     operator: 'airtel',
-   *     phone: '0977433571',
+   *     operator: 'mtn',
+   *     phone: '0960000000',
    *     reference: 'mobile-transfer-001',
    *   });
    * ```
@@ -630,17 +632,14 @@ export interface TransferListParams {
 
 export interface TransferInitiateBankTransferParams {
   /**
-   * Source account UUID
-   */
-  accountId: string;
-
-  /**
    * Transfer amount
    */
   amount: number;
 
   /**
-   * Unique client reference (alphanumeric, dots, underscores, hyphens)
+   * Your unique reference for this transfer (letters, numbers, dots, underscores,
+   * hyphens). If you get no answer, send the same request with the same reference
+   * again: within 24 hours you get the first transfer back, not a second one.
    */
   reference: string;
 
@@ -650,7 +649,8 @@ export interface TransferInitiateBankTransferParams {
   accountNumber?: string;
 
   /**
-   * Bank ID (required if no transferRecipientId)
+   * Bank identifier (required if no transferRecipientId). Accepts the bank name, the
+   * canonical `id` from the banks endpoint, or a provider bank code.
    */
   bankId?: string;
 
@@ -670,7 +670,14 @@ export interface TransferInitiateBankTransferParams {
   recipientName?: string;
 
   /**
-   * Transfer recipient UUID (use this OR accountNumber+bankId)
+   * Beneficiary bank's SWIFT code (8 or 11 letters or digits). Required if no
+   * transferRecipientId (a saved recipient uses its stored code); never derived on
+   * your behalf, since a mismatched code misroutes the payment.
+   */
+  swiftCode?: string;
+
+  /**
+   * Transfer recipient ID (use this OR accountNumber+bankId+swiftCode)
    */
   transferRecipientId?: string;
 
@@ -702,7 +709,9 @@ export interface TransferInitiateMobileMoneyTransferParams {
   phone: string;
 
   /**
-   * Unique client reference
+   * Your unique reference for this transfer (letters, numbers, dots, underscores,
+   * hyphens). If you get no answer, send the same request with the same reference
+   * again: within 24 hours you get the first transfer back, not a second one.
    */
   reference: string;
 

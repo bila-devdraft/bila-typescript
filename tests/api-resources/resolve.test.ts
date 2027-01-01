@@ -33,8 +33,8 @@ describe('resource resolve', () => {
   test.skip('mobileMoney: only required params', async () => {
     const responsePromise = client.resolve.mobileMoney({
       country: 'zm',
-      operator: 'airtel',
-      phone: '0977433571',
+      operator: 'mtn',
+      phone: '0960000000',
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -49,8 +49,8 @@ describe('resource resolve', () => {
   test.skip('mobileMoney: required and optional params', async () => {
     const response = await client.resolve.mobileMoney({
       country: 'zm',
-      operator: 'airtel',
-      phone: '0977433571',
+      operator: 'mtn',
+      phone: '0960000000',
     });
   });
 });

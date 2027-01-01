@@ -49,7 +49,9 @@ export class TransferRecipients extends APIResource {
    * const response =
    *   await client.transferRecipients.createBankAccount({
    *     accountNumber: '1234567890',
-   *     bankId: 'bank-001',
+   *     bankBranch: 'Lusaka Main',
+   *     bankId: 'zanaco',
+   *     swiftCode: 'ZNCOZMLU',
    *   });
    * ```
    */
@@ -68,8 +70,8 @@ export class TransferRecipients extends APIResource {
    * const response =
    *   await client.transferRecipients.createMobileMoney({
    *     country: 'zm',
-   *     operator: 'airtel',
-   *     phone: '0977433571',
+   *     operator: 'mtn',
+   *     phone: '0960000000',
    *   });
    * ```
    */
@@ -118,6 +120,11 @@ export namespace TransferRecipientRetrieveResponse {
     accountNumber?: string;
 
     /**
+     * Bank branch name (bank-account only)
+     */
+    bankBranch?: string;
+
+    /**
      * Bank ID (bank-account only)
      */
     bankId?: string;
@@ -136,6 +143,16 @@ export namespace TransferRecipientRetrieveResponse {
      * Phone number (mobile-money only)
      */
     phone?: string;
+
+    /**
+     * Bank sort code (bank-account only)
+     */
+    sortCode?: string;
+
+    /**
+     * Bank SWIFT code (bank-account only)
+     */
+    swiftCode?: string;
   }
 }
 
@@ -189,6 +206,11 @@ export namespace TransferRecipientListResponse {
       accountNumber?: string;
 
       /**
+       * Bank branch name (bank-account only)
+       */
+      bankBranch?: string;
+
+      /**
        * Bank ID (bank-account only)
        */
       bankId?: string;
@@ -207,6 +229,16 @@ export namespace TransferRecipientListResponse {
        * Phone number (mobile-money only)
        */
       phone?: string;
+
+      /**
+       * Bank sort code (bank-account only)
+       */
+      sortCode?: string;
+
+      /**
+       * Bank SWIFT code (bank-account only)
+       */
+      swiftCode?: string;
     }
 
     /**
@@ -273,6 +305,11 @@ export namespace TransferRecipientCreateBankAccountResponse {
     accountNumber?: string;
 
     /**
+     * Bank branch name (bank-account only)
+     */
+    bankBranch?: string;
+
+    /**
      * Bank ID (bank-account only)
      */
     bankId?: string;
@@ -291,6 +328,16 @@ export namespace TransferRecipientCreateBankAccountResponse {
      * Phone number (mobile-money only)
      */
     phone?: string;
+
+    /**
+     * Bank sort code (bank-account only)
+     */
+    sortCode?: string;
+
+    /**
+     * Bank SWIFT code (bank-account only)
+     */
+    swiftCode?: string;
   }
 }
 
@@ -331,6 +378,11 @@ export namespace TransferRecipientCreateMobileMoneyResponse {
     accountNumber?: string;
 
     /**
+     * Bank branch name (bank-account only)
+     */
+    bankBranch?: string;
+
+    /**
      * Bank ID (bank-account only)
      */
     bankId?: string;
@@ -349,6 +401,16 @@ export namespace TransferRecipientCreateMobileMoneyResponse {
      * Phone number (mobile-money only)
      */
     phone?: string;
+
+    /**
+     * Bank sort code (bank-account only)
+     */
+    sortCode?: string;
+
+    /**
+     * Bank SWIFT code (bank-account only)
+     */
+    swiftCode?: string;
   }
 }
 
@@ -376,9 +438,20 @@ export interface TransferRecipientCreateBankAccountParams {
   accountNumber: string;
 
   /**
+   * Bank branch name
+   */
+  bankBranch: string;
+
+  /**
    * Bank ID
    */
   bankId: string;
+
+  /**
+   * Beneficiary bank's SWIFT code (8 or 11 letters or digits). Required for every
+   * bank recipient.
+   */
+  swiftCode: string;
 
   /**
    * Account holder name (optional, will be resolved)
@@ -389,6 +462,11 @@ export interface TransferRecipientCreateBankAccountParams {
    * Country code
    */
   country?: 'zm' | 'ng';
+
+  /**
+   * Bank sort code
+   */
+  sortCode?: string;
 }
 
 export interface TransferRecipientCreateMobileMoneyParams {
